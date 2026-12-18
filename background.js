@@ -31,6 +31,13 @@ const CURATED = [
   { title: 'Mental Models: The Best Way to Make Intelligent Decisions', url: 'https://fs.blog/mental-models/', source: 'Farnam Street' },
   { title: 'Mechanical Watch (interactive)', url: 'https://ciechanow.ski/mechanical-watch/', source: 'Bartosz Ciechanowski' },
   { title: 'The Evolution of Trust (interactive game)', url: 'https://ncase.me/trust/', source: 'Nicky Case' },
+  { title: 'Salt, Fat, Acid, Heat: the four elements of good cooking', url: 'https://www.saltfatacidheat.com/', source: 'Samin Nosrat' },
+  { title: 'The Maillard reaction: the chemistry of browning food', url: 'https://en.wikipedia.org/wiki/Maillard_reaction', source: 'Wikipedia' },
+  { title: 'Get running with Couch to 5K', url: 'https://www.nhs.uk/live-well/exercise/running-and-aerobic-exercises/get-running-with-couch-to-5k/', source: 'NHS' },
+  { title: "Butterick's Practical Typography", url: 'https://practicaltypography.com/', source: 'Matthew Butterick' },
+  { title: 'Lightnote: learn music theory interactively', url: 'https://www.lightnote.co/', source: 'Lightnote' },
+  { title: 'Pale Blue Dot', url: 'https://en.wikipedia.org/wiki/Pale_Blue_Dot', source: 'Wikipedia' },
+  { title: 'Indus Valley Civilisation', url: 'https://en.wikipedia.org/wiki/Indus_Valley_Civilisation', source: 'Wikipedia' },
   { title: 'A random Wikipedia rabbit hole', url: 'https://en.wikipedia.org/wiki/Special:Random', source: 'Wikipedia' }
 ];
 
@@ -128,17 +135,46 @@ async function getSuggestions() {
 
 const keyLooksSet = () => typeof GEMINI_API_KEY === 'string' && GEMINI_API_KEY.length > 20 && !GEMINI_API_KEY.startsWith('YOUR_');
 
+// Search Wikipedia for each interest so the model always has on-topic options to choose from.
+// (The model can only pick from the candidate list, so without this, niche interests had no match.)
+async function searchWikipedia(interests) {
+  const terms = String(interests || '')
+    .split(/[,;\n]/)
+    .map((t) => t.trim())
+    .filter(Boolean)
+    .slice(0, 3);
+  const results = await Promise.all(
+    terms.map(async (term) => {
+      try {
+        const url =
+          'https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&srlimit=3&srprop=&origin=*&srsearch=' +
+          encodeURIComponent(term);
+        const res = await fetch(url, { signal: AbortSignal.timeout(4000) });
+        const data = await res.json();
+        return ((data.query && data.query.search) || []).map((r) => ({
+          title: r.title,
+          url: 'https://en.wikipedia.org/wiki/' + encodeURIComponent(r.title.replace(/ /g, '_')),
+          source: `Wikipedia · matches "${term}"`
+        }));
+      } catch {
+        return [];
+      }
+    })
+  );
+  return results.flat();
+}
+
 async function buildCandidates(settings) {
   const mine = parseMyLinks(settings.myLinks).slice(0, 10);
-  const hn = await fetchHN(6);
+  const [wiki, hn] = await Promise.all([searchWikipedia(settings.interests), fetchHN(6)]);
   const out = [];
   const seen = new Set();
-  for (const c of [...mine, ...hn, ...CURATED]) {
+  for (const c of [...mine, ...wiki, ...hn, ...CURATED]) {
     if (seen.has(c.url)) continue;
     seen.add(c.url);
     out.push({ title: c.title, url: c.url, source: c.source });
   }
-  return out.slice(0, 30);
+  return out.slice(0, 40);
 }
 
 // One AI answer per break: reloading a locked tab reuses it instead of paying for another call.
@@ -290,6 +326,7 @@ const handlers = {
 
   saveSettings: (msg) =>
     serial(async () => {
+      cachedAi = null; // interests/model may have changed: don't reuse the old AI answer
       const { settings, day } = await load();
       const next = { ...settings, ...msg.settings };
       next.thresholdMin = Math.max(1, Math.min(240, Number(next.thresholdMin) || DEFAULTS.thresholdMin));

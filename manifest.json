@@ -8,7 +8,8 @@
   ],
   "host_permissions": [
     "https://hacker-news.firebaseio.com/*",
-    "https://generativelanguage.googleapis.com/*"
+    "https://generativelanguage.googleapis.com/*",
+    "https://en.wikipedia.org/*"
   ],
   "background": {
     "service_worker": "background.js",

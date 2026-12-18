@@ -65,6 +65,7 @@ $('aiEnabled').addEventListener('change', async () => {
   flash($('aiEnabled').checked ? 'AI picks on' : 'AI picks off');
 });
 $('aiModel').addEventListener('change', async () => { await save(); flash(`Using ${$('aiModel').value}`); });
+$('interests').addEventListener('change', async () => { await save(); flash('Interests saved'); });
 $('enabled').addEventListener('change', async () => {
   await save();
   flash($('enabled').checked ? 'Nudges on' : 'Nudges paused');
