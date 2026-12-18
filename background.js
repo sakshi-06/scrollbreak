@@ -1,7 +1,19 @@
-// ScrollBreak background service worker
-// Tracks active time on Instagram / X and decides when to nudge.
+// ScrollBreak background service worker (ES module)
+// Tracks active time on Instagram / X, decides when to nudge, and asks Gemini to pick reads.
 
-const DEFAULTS = { enabled: true, thresholdMin: 15, snoozeMin: 5, breakMin: 5, myLinks: '' };
+import { GEMINI_API_KEY } from './config.js'; // git-ignored; copy config.example.js to create it
+import { getAiSuggestions, partialMessage, DEFAULT_MODEL, PRICES } from './ai.js';
+
+const DEFAULTS = {
+  enabled: true,
+  thresholdMin: 15,
+  snoozeMin: 5,
+  breakMin: 5,
+  myLinks: '',
+  aiEnabled: true,
+  aiModel: DEFAULT_MODEL,
+  interests: ''
+};
 
 const CURATED = [
   { title: 'How to Do Great Work', url: 'https://paulgraham.com/greatwork.html', source: 'Paul Graham' },
@@ -109,6 +121,112 @@ async function getSuggestions() {
   return { suggestions: out };
 }
 
+// ---------- AI coach (Gemini) ----------
+// The lock card opens a port named 'ai-coach'. We stream the model's "message" back as it
+// arrives, then send the validated picks. If AI is off, has no key, or fails twice, we send
+// the regular (non-AI) suggestions instead, so the card always has something to show.
+
+const keyLooksSet = () => typeof GEMINI_API_KEY === 'string' && GEMINI_API_KEY.length > 20 && !GEMINI_API_KEY.startsWith('YOUR_');
+
+async function buildCandidates(settings) {
+  const mine = parseMyLinks(settings.myLinks).slice(0, 10);
+  const hn = await fetchHN(6);
+  const out = [];
+  const seen = new Set();
+  for (const c of [...mine, ...hn, ...CURATED]) {
+    if (seen.has(c.url)) continue;
+    seen.add(c.url);
+    out.push({ title: c.title, url: c.url, source: c.source });
+  }
+  return out.slice(0, 30);
+}
+
+// One AI answer per break: reloading a locked tab reuses it instead of paying for another call.
+let cachedAi = null; // { lockUntil, payload }
+
+chrome.runtime.onConnect.addListener((port) => {
+  if (port.name !== 'ai-coach') return;
+  const abort = new AbortController();
+  let closed = false;
+  port.onDisconnect.addListener(() => {
+    closed = true;
+    abort.abort(); // card closed mid-stream: stop paying for tokens
+  });
+  const send = (m) => {
+    if (!closed) port.postMessage(m);
+  };
+
+  port.onMessage.addListener(async (msg) => {
+    if (msg.type !== 'start') return;
+    const { settings, day } = await load();
+    const fallback = async (reason) => {
+      const { suggestions } = await getSuggestions();
+      send({ type: 'fallback', reason, suggestions });
+    };
+
+    if (!settings.aiEnabled) return fallback('AI suggestions are turned off');
+    if (!keyLooksSet()) return fallback('No Gemini API key in config.js');
+    if (cachedAi && day.lockUntil && cachedAi.lockUntil === day.lockUntil) {
+      return send({ ...cachedAi.payload, meta: { ...cachedAi.payload.meta, cached: true } });
+    }
+
+    const candidates = await buildCandidates(settings);
+    const site = msg.site === 'instagram' ? 'Instagram' : 'X (Twitter)';
+    const minutes = Math.round((day.seconds.instagram + day.seconds.twitter) / 60);
+    const model = PRICES[settings.aiModel] ? settings.aiModel : DEFAULT_MODEL;
+    send({ type: 'thinking', model });
+
+    let lastShown = '';
+    try {
+      const result = await getAiSuggestions({
+        apiKey: GEMINI_API_KEY,
+        model,
+        input: { site, minutes, interests: settings.interests, candidates },
+        signal: abort.signal,
+        timeoutMs: 20000, // nobody waits longer than this on a lock card
+        transportTries: 2,
+        onText: (text) => {
+          const m = partialMessage(text);
+          if (m !== lastShown) {
+            lastShown = m;
+            send({ type: 'delta', message: m });
+          }
+        },
+        onEvent: (e) => {
+          console.log('[ScrollBreak AI]', e);
+          if (e.type === 'validation_retry') send({ type: 'retry', errors: e.errors });
+        }
+      });
+      console.log('[ScrollBreak AI] result', result);
+
+      if (!result.ok) return fallback(`Reply failed validation twice: ${result.errors[0]}`);
+
+      // Attach the source label from our candidate list (the model only returns url/title/why).
+      const byUrl = new Map(candidates.map((c) => [c.url, c]));
+      const picks = result.data.picks.map((p) => ({ ...p, source: (byUrl.get(p.url) || {}).source || '' }));
+      const payload = {
+        type: 'done',
+        message: result.data.message,
+        offline_idea: result.data.offline_idea,
+        picks,
+        meta: {
+          model,
+          attempts: result.attempts,
+          ttftMs: result.ttftMs,
+          totalMs: result.totalMs,
+          costUSD: result.costUSD
+        }
+      };
+      if (day.lockUntil) cachedAi = { lockUntil: day.lockUntil, payload };
+      send(payload);
+    } catch (e) {
+      if (abort.signal.aborted) return;
+      console.warn('[ScrollBreak AI] failed', e);
+      fallback(`Gemini unavailable (${String(e.message || e).slice(0, 80)})`);
+    }
+  });
+});
+
 const handlers = {
   // From content script every few seconds while the user is actively on the site.
   tick: (msg) =>
@@ -167,7 +285,7 @@ const handlers = {
     serial(async () => {
       const { settings, day, stats } = await load();
       const lockLeftSec = day.lockUntil && Date.now() < day.lockUntil ? Math.ceil((day.lockUntil - Date.now()) / 1000) : 0;
-      return { settings, day, stats, totalSec: totalOf(day), lockLeftSec };
+      return { settings, day, stats, totalSec: totalOf(day), lockLeftSec, aiReady: keyLooksSet(), models: Object.keys(PRICES) };
     }),
 
   saveSettings: (msg) =>
@@ -177,6 +295,9 @@ const handlers = {
       next.thresholdMin = Math.max(1, Math.min(240, Number(next.thresholdMin) || DEFAULTS.thresholdMin));
       next.snoozeMin = Math.max(1, Math.min(120, Number(next.snoozeMin) || DEFAULTS.snoozeMin));
       next.breakMin = Math.max(1, Math.min(60, Number(next.breakMin) || DEFAULTS.breakMin));
+      next.interests = String(next.interests || '').slice(0, 300);
+      next.aiEnabled = next.aiEnabled !== false;
+      if (!PRICES[next.aiModel]) next.aiModel = DEFAULT_MODEL;
       day.nextNudgeAt = next.thresholdMin * 60;
       await chrome.storage.local.set({ settings: next, day });
       setBadge(day, next);

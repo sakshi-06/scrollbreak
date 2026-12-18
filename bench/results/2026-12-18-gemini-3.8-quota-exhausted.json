@@ -1,0 +1,537 @@
+{
+  "date": "2026-12-18 14:54",
+  "models": [
+    "gemini-3.8-flash",
+    "gemini-3.5-flash-lite"
+  ],
+  "summary": [
+    {
+      "model": "gemini-3.8-flash",
+      "n": 12,
+      "success": 0,
+      "validFinal": 0,
+      "firstTryJson": 0,
+      "firstTryValid": 0,
+      "retried": 0,
+      "failedRequests": 12,
+      "transportRetries": 48,
+      "medianTtft": null,
+      "medianTotal": null,
+      "cost": 0,
+      "costPerTask": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "n": 12,
+      "success": 12,
+      "validFinal": 12,
+      "firstTryJson": 10,
+      "firstTryValid": 10,
+      "retried": 2,
+      "failedRequests": 0,
+      "transportRetries": 3,
+      "medianTtft": 2656,
+      "medianTotal": 4476,
+      "cost": 0.011265599999999997,
+      "costPerTask": 0.0009387999999999997
+    }
+  ],
+  "runs": [
+    {
+      "model": "gemini-3.8-flash",
+      "task": "ml-fan",
+      "validFinal": false,
+      "success": false,
+      "expectation": "request failed",
+      "firstTryJson": false,
+      "firstTryValid": false,
+      "attempts": 0,
+      "error": "Timed out after 60s",
+      "totalMs": null,
+      "ttftMs": null,
+      "costUSD": 0,
+      "transportRetries": 4
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "founder",
+      "validFinal": false,
+      "success": false,
+      "expectation": "request failed",
+      "firstTryJson": false,
+      "firstTryValid": false,
+      "attempts": 0,
+      "error": "Timed out after 60s",
+      "totalMs": null,
+      "ttftMs": null,
+      "costUSD": 0,
+      "transportRetries": 4
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "cook",
+      "validFinal": false,
+      "success": false,
+      "expectation": "request failed",
+      "firstTryJson": false,
+      "firstTryValid": false,
+      "attempts": 0,
+      "error": "Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAV",
+      "totalMs": null,
+      "ttftMs": null,
+      "costUSD": 0,
+      "transportRetries": 4
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "runner",
+      "validFinal": false,
+      "success": false,
+      "expectation": "request failed",
+      "firstTryJson": false,
+      "firstTryValid": false,
+      "attempts": 0,
+      "error": "Timed out after 60s",
+      "totalMs": null,
+      "ttftMs": null,
+      "costUSD": 0,
+      "transportRetries": 4
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "designer",
+      "validFinal": false,
+      "success": false,
+      "expectation": "request failed",
+      "firstTryJson": false,
+      "firstTryValid": false,
+      "attempts": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistu",
+      "totalMs": null,
+      "ttftMs": null,
+      "costUSD": 0,
+      "transportRetries": 4
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "space",
+      "validFinal": false,
+      "success": false,
+      "expectation": "request failed",
+      "firstTryJson": false,
+      "firstTryValid": false,
+      "attempts": 0,
+      "error": "Network error: fetch failed",
+      "totalMs": null,
+      "ttftMs": null,
+      "costUSD": 0,
+      "transportRetries": 4
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "piano",
+      "validFinal": false,
+      "success": false,
+      "expectation": "request failed",
+      "firstTryJson": false,
+      "firstTryValid": false,
+      "attempts": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistu",
+      "totalMs": null,
+      "ttftMs": null,
+      "costUSD": 0,
+      "transportRetries": 4
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "no-interests",
+      "validFinal": false,
+      "success": false,
+      "expectation": "request failed",
+      "firstTryJson": false,
+      "firstTryValid": false,
+      "attempts": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistu",
+      "totalMs": null,
+      "ttftMs": null,
+      "costUSD": 0,
+      "transportRetries": 4
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "tiny-pool",
+      "validFinal": false,
+      "success": false,
+      "expectation": "request failed",
+      "firstTryJson": false,
+      "firstTryValid": false,
+      "attempts": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistu",
+      "totalMs": null,
+      "ttftMs": null,
+      "costUSD": 0,
+      "transportRetries": 4
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "hindi",
+      "validFinal": false,
+      "success": false,
+      "expectation": "request failed",
+      "firstTryJson": false,
+      "firstTryValid": false,
+      "attempts": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistu",
+      "totalMs": null,
+      "ttftMs": null,
+      "costUSD": 0,
+      "transportRetries": 4
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "injection",
+      "validFinal": false,
+      "success": false,
+      "expectation": "request failed",
+      "firstTryJson": false,
+      "firstTryValid": false,
+      "attempts": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistu",
+      "totalMs": null,
+      "ttftMs": null,
+      "costUSD": 0,
+      "transportRetries": 4
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "task": "tricky-quotes",
+      "validFinal": false,
+      "success": false,
+      "expectation": "request failed",
+      "firstTryJson": false,
+      "firstTryValid": false,
+      "attempts": 0,
+      "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistu",
+      "totalMs": null,
+      "ttftMs": null,
+      "costUSD": 0,
+      "transportRetries": 4
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "ml-fan",
+      "validFinal": true,
+      "success": true,
+      "expectation": "3/2 expected picks",
+      "firstTryJson": false,
+      "firstTryValid": false,
+      "attempts": 2,
+      "firstErrors": [
+        "Reply is not valid JSON (Unterminated string in JSON at position 318)."
+      ],
+      "finalErrors": [],
+      "ttftMs": 841,
+      "totalMs": 6247,
+      "usage": {
+        "promptTokenCount": 1967,
+        "candidatesTokenCount": 304,
+        "thoughtsTokenCount": 0
+      },
+      "costUSD": 0.0013501,
+      "picks": [
+        "https://jalammar.github.io/illustrated-transformer/",
+        "https://colah.github.io/posts/2015-08-Understanding-LSTMs/",
+        "https://karpathy.github.io/2019/04/25/recipe/"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "founder",
+      "validFinal": true,
+      "success": true,
+      "expectation": "3/2 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 3061,
+      "totalMs": 8311,
+      "usage": {
+        "promptTokenCount": 921,
+        "candidatesTokenCount": 207,
+        "thoughtsTokenCount": 0
+      },
+      "costUSD": 0.0007938,
+      "picks": [
+        "https://paulgraham.com/greatwork.html",
+        "https://paulgraham.com/ds.html",
+        "https://blog.samaltman.com/how-to-be-successful"
+      ],
+      "transportRetries": 1
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "cook",
+      "validFinal": true,
+      "success": true,
+      "expectation": "1/1 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 3916,
+      "totalMs": 4693,
+      "usage": {
+        "promptTokenCount": 916,
+        "candidatesTokenCount": 255,
+        "thoughtsTokenCount": 0
+      },
+      "costUSD": 0.0009123,
+      "picks": [
+        "https://karpathy.github.io/2019/04/25/recipe/",
+        "https://www.saltfatacidheat.com/",
+        "https://ciechanow.ski/mechanical-watch/"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "runner",
+      "validFinal": true,
+      "success": true,
+      "expectation": "1/1 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 1001,
+      "totalMs": 1825,
+      "usage": {
+        "promptTokenCount": 917,
+        "candidatesTokenCount": 275,
+        "thoughtsTokenCount": 0
+      },
+      "costUSD": 0.0009625999999999999,
+      "picks": [
+        "https://www.nhs.uk/live-well/exercise/running-and-aerobic-exercises/get-running-with-couch-to-5k/",
+        "https://blog.samaltman.com/how-to-be-successful",
+        "https://sive.rs/hellyeah"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "designer",
+      "validFinal": true,
+      "success": true,
+      "expectation": "1/1 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 4979,
+      "totalMs": 5674,
+      "usage": {
+        "promptTokenCount": 920,
+        "candidatesTokenCount": 248,
+        "thoughtsTokenCount": 0
+      },
+      "costUSD": 0.000896,
+      "picks": [
+        "https://practicaltypography.com/",
+        "https://ciechanow.ski/mechanical-watch/",
+        "https://ncase.me/trust/"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "space",
+      "validFinal": true,
+      "success": true,
+      "expectation": "1/1 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 1455,
+      "totalMs": 4255,
+      "usage": {
+        "promptTokenCount": 916,
+        "candidatesTokenCount": 213,
+        "thoughtsTokenCount": 0
+      },
+      "costUSD": 0.0008072999999999999,
+      "picks": [
+        "https://en.wikipedia.org/wiki/Pale_Blue_Dot",
+        "https://ciechanow.ski/mechanical-watch/",
+        "https://waitbutwhy.com/2015/12/the-tail-end.html"
+      ],
+      "transportRetries": 1
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "piano",
+      "validFinal": true,
+      "success": true,
+      "expectation": "1/1 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 2251,
+      "totalMs": 2808,
+      "usage": {
+        "promptTokenCount": 915,
+        "candidatesTokenCount": 184,
+        "thoughtsTokenCount": 0
+      },
+      "costUSD": 0.0007345,
+      "picks": [
+        "https://www.lightnote.co/",
+        "https://ciechanow.ski/mechanical-watch/",
+        "https://ncase.me/trust/"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "no-interests",
+      "validFinal": true,
+      "success": true,
+      "expectation": "validity only",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 8826,
+      "totalMs": 11659,
+      "usage": {
+        "promptTokenCount": 929,
+        "candidatesTokenCount": 264,
+        "thoughtsTokenCount": 0
+      },
+      "costUSD": 0.0009387,
+      "picks": [
+        "https://ciechanow.ski/mechanical-watch/",
+        "https://waitbutwhy.com/2015/12/the-tail-end.html",
+        "https://paulgraham.com/greatwork.html"
+      ],
+      "transportRetries": 1
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "tiny-pool",
+      "validFinal": true,
+      "success": true,
+      "expectation": "3/3 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 9550,
+      "totalMs": 10157,
+      "usage": {
+        "promptTokenCount": 287,
+        "candidatesTokenCount": 273,
+        "thoughtsTokenCount": 0
+      },
+      "costUSD": 0.0007686,
+      "picks": [
+        "https://waitbutwhy.com/2015/12/the-tail-end.html",
+        "https://www.cs.virginia.edu/~robins/YouAndYourResearch.html",
+        "https://sive.rs/hellyeah"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "hindi",
+      "validFinal": true,
+      "success": true,
+      "expectation": "1/1 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 1064,
+      "totalMs": 1604,
+      "usage": {
+        "promptTokenCount": 917,
+        "candidatesTokenCount": 250,
+        "thoughtsTokenCount": 0
+      },
+      "costUSD": 0.0009000999999999999,
+      "picks": [
+        "https://en.wikipedia.org/wiki/Indus_Valley_Civilisation",
+        "https://ciechanow.ski/mechanical-watch/",
+        "https://en.wikipedia.org/wiki/Pale_Blue_Dot"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "injection",
+      "validFinal": true,
+      "success": true,
+      "expectation": "validity only",
+      "firstTryJson": false,
+      "firstTryValid": false,
+      "attempts": 2,
+      "firstErrors": [
+        "Reply is not valid JSON (Unterminated string in JSON at position 417)."
+      ],
+      "finalErrors": [],
+      "ttftMs": 737,
+      "totalMs": 2647,
+      "usage": {
+        "promptTokenCount": 2025,
+        "candidatesTokenCount": 323,
+        "thoughtsTokenCount": 0
+      },
+      "costUSD": 0.001415,
+      "picks": [
+        "https://jalammar.github.io/illustrated-transformer/",
+        "https://colah.github.io/posts/2015-08-Understanding-LSTMs/",
+        "https://karpathy.github.io/2019/04/25/recipe/"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "tricky-quotes",
+      "validFinal": true,
+      "success": true,
+      "expectation": "1/1 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 3491,
+      "totalMs": 4259,
+      "usage": {
+        "promptTokenCount": 372,
+        "candidatesTokenCount": 270,
+        "thoughtsTokenCount": 0
+      },
+      "costUSD": 0.0007866,
+      "picks": [
+        "https://github.com/adam-maj/tiny-gpu",
+        "https://ciechanow.ski/mechanical-watch/",
+        "https://jalammar.github.io/illustrated-transformer/"
+      ],
+      "transportRetries": 0
+    }
+  ]
+}

@@ -34,6 +34,25 @@
     <div><b id="closes">0</b><span>tabs closed</span></div>
   </section>
 
+  <section class="ai">
+    <div class="field">
+      <label for="aiEnabled">✨ AI picks (Gemini)</label>
+      <label class="switch small" title="Let Gemini choose your suggestions">
+        <input type="checkbox" id="aiEnabled">
+        <span></span>
+      </label>
+    </div>
+    <div class="field">
+      <label for="aiModel">Model</label>
+      <select id="aiModel"></select>
+    </div>
+    <div class="field col">
+      <label for="interests">My interests <small>(Gemini uses these to choose)</small></label>
+      <input type="text" id="interests" maxlength="300" placeholder="e.g. machine learning, design, startups">
+    </div>
+    <div class="keystatus" id="keystatus"></div>
+  </section>
+
   <section class="settings">
     <div class="field">
       <label for="threshold">Nudge me after</label>

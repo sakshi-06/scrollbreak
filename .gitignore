@@ -1,5 +1,10 @@
+# Secrets: never commit these
 .env
 .env.*
+!.env.example
+config.js
+
+# Generated / local
 node_modules/
 .DS_Store
 *.log

@@ -1,0 +1,11 @@
+{
+  "name": "scrollbreak",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome extension that breaks the doomscroll with AI-picked reads (Gemini Flash).",
+  "scripts": {
+    "bench": "node --env-file=.env bench/run.js",
+    "test": "node --test test/"
+  }
+}

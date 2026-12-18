@@ -8,7 +8,7 @@ function flash(text) {
 }
 
 async function render(fillSettings) {
-  const { settings, day, stats, totalSec, lockLeftSec } = await send({ type: 'status' });
+  const { settings, day, stats, totalSec, lockLeftSec, aiReady, models } = await send({ type: 'status' });
   const limit = settings.thresholdMin * 60;
   $('total').textContent = mins(totalSec);
   $('ig').textContent = `${mins(day.seconds.instagram || 0)} min`;
@@ -30,7 +30,16 @@ async function render(fillSettings) {
     $('snooze').value = settings.snoozeMin;
     $('break').value = settings.breakMin;
     $('links').value = settings.myLinks;
+    $('aiEnabled').checked = settings.aiEnabled;
+    $('interests').value = settings.interests || '';
+    $('aiModel').innerHTML = models
+      .map((m) => `<option value="${m}"${m === settings.aiModel ? ' selected' : ''}>${m}</option>`)
+      .join('');
   }
+  $('keystatus').textContent = aiReady
+    ? '🔑 Gemini key loaded from config.js'
+    : '⚠️ No key: copy config.example.js to config.js and add your Gemini key';
+  $('keystatus').classList.toggle('bad', !aiReady);
 }
 
 async function save() {
@@ -41,13 +50,21 @@ async function save() {
       thresholdMin: $('threshold').value,
       snoozeMin: $('snooze').value,
       breakMin: $('break').value,
-      myLinks: $('links').value
+      myLinks: $('links').value,
+      aiEnabled: $('aiEnabled').checked,
+      aiModel: $('aiModel').value,
+      interests: $('interests').value
     }
   });
   await render(true);
 }
 
 $('save').addEventListener('click', async () => { await save(); flash('Saved'); });
+$('aiEnabled').addEventListener('change', async () => {
+  await save();
+  flash($('aiEnabled').checked ? 'AI picks on' : 'AI picks off');
+});
+$('aiModel').addEventListener('change', async () => { await save(); flash(`Using ${$('aiModel').value}`); });
 $('enabled').addEventListener('change', async () => {
   await save();
   flash($('enabled').checked ? 'Nudges on' : 'Nudges paused');

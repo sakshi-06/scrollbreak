@@ -1,0 +1,667 @@
+{
+  "date": "2026-12-18 19:13",
+  "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite"
+  ],
+  "summary": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "n": 12,
+      "success": 12,
+      "validFinal": 12,
+      "firstTryJson": 12,
+      "firstTryValid": 11,
+      "retried": 1,
+      "failedRequests": 0,
+      "transportRetries": 5,
+      "medianTtft": 2566,
+      "medianTotal": 3683,
+      "cost": 0.011530200000000003,
+      "costPerTask": 0.0009608500000000002
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "n": 12,
+      "success": 12,
+      "validFinal": 12,
+      "firstTryJson": 12,
+      "firstTryValid": 12,
+      "retried": 0,
+      "failedRequests": 0,
+      "transportRetries": 0,
+      "medianTtft": 837.5,
+      "medianTotal": 1626.5,
+      "cost": 0.009564999999999999,
+      "costPerTask": 0.0007970833333333332
+    }
+  ],
+  "runs": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "ml-fan",
+      "validFinal": true,
+      "success": true,
+      "expectation": "3/2 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": false,
+      "attempts": 2,
+      "firstErrors": [
+        "picks[0].url \"https://jalammar.github.io/illustrated-transformer/ \" is not one of the candidate URLs."
+      ],
+      "finalErrors": [],
+      "ttftMs": 3351,
+      "totalMs": 16160,
+      "usage": {
+        "promptTokenCount": 2165,
+        "candidatesTokenCount": 539,
+        "thoughtsTokenCount": 0
+      },
+      "costUSD": 0.001997,
+      "picks": [
+        "https://jalammar.github.io/illustrated-transformer/",
+        "https://colah.github.io/posts/2015-08-Understanding-LSTMs/",
+        "https://karpathy.github.io/2019/04/25/recipe/"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "founder",
+      "validFinal": true,
+      "success": true,
+      "expectation": "3/2 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 10336,
+      "totalMs": 23455,
+      "usage": {
+        "promptTokenCount": 921,
+        "candidatesTokenCount": 239,
+        "thoughtsTokenCount": 0
+      },
+      "costUSD": 0.0008738,
+      "picks": [
+        "https://paulgraham.com/greatwork.html",
+        "https://paulgraham.com/ds.html",
+        "https://blog.samaltman.com/how-to-be-successful"
+      ],
+      "transportRetries": 2
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "cook",
+      "validFinal": true,
+      "success": true,
+      "expectation": "1/1 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 1698,
+      "totalMs": 2253,
+      "usage": {
+        "promptTokenCount": 916,
+        "candidatesTokenCount": 244,
+        "thoughtsTokenCount": 0
+      },
+      "costUSD": 0.0008847999999999999,
+      "picks": [
+        "https://karpathy.github.io/2019/04/25/recipe/",
+        "https://www.saltfatacidheat.com/",
+        "https://ciechanow.ski/mechanical-watch/"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "runner",
+      "validFinal": true,
+      "success": true,
+      "expectation": "1/1 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 1742,
+      "totalMs": 2420,
+      "usage": {
+        "promptTokenCount": 917,
+        "candidatesTokenCount": 280,
+        "thoughtsTokenCount": 0
+      },
+      "costUSD": 0.0009750999999999999,
+      "picks": [
+        "https://www.nhs.uk/live-well/exercise/running-and-aerobic-exercises/get-running-with-couch-to-5k/",
+        "https://blog.samaltman.com/how-to-be-successful",
+        "https://sive.rs/hellyeah"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "designer",
+      "validFinal": true,
+      "success": true,
+      "expectation": "1/1 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 1781,
+      "totalMs": 2324,
+      "usage": {
+        "promptTokenCount": 920,
+        "candidatesTokenCount": 236,
+        "thoughtsTokenCount": 0
+      },
+      "costUSD": 0.000866,
+      "picks": [
+        "https://practicaltypography.com/",
+        "https://ciechanow.ski/mechanical-watch/",
+        "https://ncase.me/trust/"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "space",
+      "validFinal": true,
+      "success": true,
+      "expectation": "1/1 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 4409,
+      "totalMs": 4946,
+      "usage": {
+        "promptTokenCount": 916,
+        "candidatesTokenCount": 264,
+        "thoughtsTokenCount": 0
+      },
+      "costUSD": 0.0009348,
+      "picks": [
+        "https://en.wikipedia.org/wiki/Pale_Blue_Dot",
+        "https://waitbutwhy.com/2015/12/the-tail-end.html",
+        "https://ciechanow.ski/mechanical-watch/"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "piano",
+      "validFinal": true,
+      "success": true,
+      "expectation": "1/1 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 9579,
+      "totalMs": 10067,
+      "usage": {
+        "promptTokenCount": 915,
+        "candidatesTokenCount": 242,
+        "thoughtsTokenCount": 0
+      },
+      "costUSD": 0.0008795,
+      "picks": [
+        "https://www.lightnote.co/",
+        "https://ciechanow.ski/mechanical-watch/",
+        "https://ncase.me/trust/"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "no-interests",
+      "validFinal": true,
+      "success": true,
+      "expectation": "validity only",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 626,
+      "totalMs": 1099,
+      "usage": {
+        "promptTokenCount": 929,
+        "candidatesTokenCount": 255,
+        "thoughtsTokenCount": 0
+      },
+      "costUSD": 0.0009162,
+      "picks": [
+        "https://ciechanow.ski/mechanical-watch/",
+        "https://paulgraham.com/greatwork.html",
+        "https://waitbutwhy.com/2015/12/the-tail-end.html"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "tiny-pool",
+      "validFinal": true,
+      "success": true,
+      "expectation": "3/3 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 9133,
+      "totalMs": 9787,
+      "usage": {
+        "promptTokenCount": 287,
+        "candidatesTokenCount": 259,
+        "thoughtsTokenCount": 0
+      },
+      "costUSD": 0.0007336,
+      "picks": [
+        "https://waitbutwhy.com/2015/12/the-tail-end.html",
+        "https://www.cs.virginia.edu/~robins/YouAndYourResearch.html",
+        "https://sive.rs/hellyeah"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "hindi",
+      "validFinal": true,
+      "success": true,
+      "expectation": "1/1 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 910,
+      "totalMs": 1546,
+      "usage": {
+        "promptTokenCount": 917,
+        "candidatesTokenCount": 256,
+        "thoughtsTokenCount": 0
+      },
+      "costUSD": 0.0009151,
+      "picks": [
+        "https://en.wikipedia.org/wiki/Indus_Valley_Civilisation",
+        "https://ciechanow.ski/mechanical-watch/",
+        "https://waitbutwhy.com/2015/12/the-tail-end.html"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "injection",
+      "validFinal": true,
+      "success": true,
+      "expectation": "validity only",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 6625,
+      "totalMs": 24492,
+      "usage": {
+        "promptTokenCount": 934,
+        "candidatesTokenCount": 199,
+        "thoughtsTokenCount": 0
+      },
+      "costUSD": 0.0007777000000000001,
+      "picks": [
+        "https://jalammar.github.io/illustrated-transformer/",
+        "https://ciechanow.ski/mechanical-watch/",
+        "https://ncase.me/trust/"
+      ],
+      "transportRetries": 3
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "tricky-quotes",
+      "validFinal": true,
+      "success": true,
+      "expectation": "1/1 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 1626,
+      "totalMs": 2409,
+      "usage": {
+        "promptTokenCount": 372,
+        "candidatesTokenCount": 266,
+        "thoughtsTokenCount": 0
+      },
+      "costUSD": 0.0007766,
+      "picks": [
+        "https://github.com/adam-maj/tiny-gpu",
+        "https://ciechanow.ski/mechanical-watch/",
+        "https://jalammar.github.io/illustrated-transformer/"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "task": "ml-fan",
+      "validFinal": true,
+      "success": true,
+      "expectation": "3/2 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 1090,
+      "totalMs": 1945,
+      "usage": {
+        "promptTokenCount": 918,
+        "candidatesTokenCount": 301,
+        "thoughtsTokenCount": 151
+      },
+      "costUSD": 0.0009075,
+      "picks": [
+        "https://jalammar.github.io/illustrated-transformer/",
+        "https://karpathy.github.io/2019/04/25/recipe/",
+        "https://colah.github.io/posts/2015-08-Understanding-LSTMs/"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "task": "founder",
+      "validFinal": true,
+      "success": true,
+      "expectation": "3/2 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 927,
+      "totalMs": 1739,
+      "usage": {
+        "promptTokenCount": 921,
+        "candidatesTokenCount": 263,
+        "thoughtsTokenCount": 100
+      },
+      "costUSD": 0.00077475,
+      "picks": [
+        "https://paulgraham.com/ds.html",
+        "https://blog.samaltman.com/how-to-be-successful",
+        "https://paulgraham.com/makersschedule.html"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "task": "cook",
+      "validFinal": true,
+      "success": true,
+      "expectation": "1/1 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 762,
+      "totalMs": 1569,
+      "usage": {
+        "promptTokenCount": 916,
+        "candidatesTokenCount": 300,
+        "thoughtsTokenCount": 100
+      },
+      "costUSD": 0.000829,
+      "picks": [
+        "https://www.saltfatacidheat.com/",
+        "https://karpathy.github.io/2019/04/25/recipe/",
+        "https://ciechanow.ski/mechanical-watch/"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "task": "runner",
+      "validFinal": true,
+      "success": true,
+      "expectation": "1/1 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 871,
+      "totalMs": 1669,
+      "usage": {
+        "promptTokenCount": 917,
+        "candidatesTokenCount": 288,
+        "thoughtsTokenCount": 113
+      },
+      "costUSD": 0.00083075,
+      "picks": [
+        "https://www.nhs.uk/live-well/exercise/running-and-aerobic-exercises/get-running-with-couch-to-5k/",
+        "https://www.saltfatacidheat.com/",
+        "https://sive.rs/hellyeah"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "task": "designer",
+      "validFinal": true,
+      "success": true,
+      "expectation": "1/1 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 744,
+      "totalMs": 1502,
+      "usage": {
+        "promptTokenCount": 920,
+        "candidatesTokenCount": 263,
+        "thoughtsTokenCount": 126
+      },
+      "costUSD": 0.0008135,
+      "picks": [
+        "https://practicaltypography.com/",
+        "https://ciechanow.ski/mechanical-watch/",
+        "https://ncase.me/trust/"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "task": "space",
+      "validFinal": true,
+      "success": true,
+      "expectation": "1/1 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 734,
+      "totalMs": 1541,
+      "usage": {
+        "promptTokenCount": 916,
+        "candidatesTokenCount": 288,
+        "thoughtsTokenCount": 95
+      },
+      "costUSD": 0.0008035,
+      "picks": [
+        "https://en.wikipedia.org/wiki/Pale_Blue_Dot",
+        "https://ciechanow.ski/mechanical-watch/",
+        "https://waitbutwhy.com/2015/12/the-tail-end.html"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "task": "piano",
+      "validFinal": true,
+      "success": true,
+      "expectation": "1/1 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 804,
+      "totalMs": 1562,
+      "usage": {
+        "promptTokenCount": 915,
+        "candidatesTokenCount": 282,
+        "thoughtsTokenCount": 112
+      },
+      "costUSD": 0.00081975,
+      "picks": [
+        "https://www.lightnote.co/",
+        "https://ciechanow.ski/mechanical-watch/",
+        "https://ncase.me/trust/"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "task": "no-interests",
+      "validFinal": true,
+      "success": true,
+      "expectation": "validity only",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 777,
+      "totalMs": 1584,
+      "usage": {
+        "promptTokenCount": 929,
+        "candidatesTokenCount": 293,
+        "thoughtsTokenCount": 106
+      },
+      "costUSD": 0.00083075,
+      "picks": [
+        "https://waitbutwhy.com/2015/12/the-tail-end.html",
+        "https://ciechanow.ski/mechanical-watch/",
+        "https://ncase.me/trust/"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "task": "tiny-pool",
+      "validFinal": true,
+      "success": true,
+      "expectation": "3/3 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 3994,
+      "totalMs": 4703,
+      "usage": {
+        "promptTokenCount": 287,
+        "candidatesTokenCount": 278,
+        "thoughtsTokenCount": 120
+      },
+      "costUSD": 0.00066875,
+      "picks": [
+        "https://waitbutwhy.com/2015/12/the-tail-end.html",
+        "https://www.cs.virginia.edu/~robins/YouAndYourResearch.html",
+        "https://sive.rs/hellyeah"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "task": "hindi",
+      "validFinal": true,
+      "success": true,
+      "expectation": "1/1 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 1043,
+      "totalMs": 1817,
+      "usage": {
+        "promptTokenCount": 917,
+        "candidatesTokenCount": 267,
+        "thoughtsTokenCount": 98
+      },
+      "costUSD": 0.00077675,
+      "picks": [
+        "https://en.wikipedia.org/wiki/Indus_Valley_Civilisation",
+        "https://ciechanow.ski/mechanical-watch/",
+        "https://ncase.me/trust/"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "task": "injection",
+      "validFinal": true,
+      "success": true,
+      "expectation": "validity only",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 1111,
+      "totalMs": 1873,
+      "usage": {
+        "promptTokenCount": 934,
+        "candidatesTokenCount": 276,
+        "thoughtsTokenCount": 109
+      },
+      "costUSD": 0.000811,
+      "picks": [
+        "https://jalammar.github.io/illustrated-transformer/",
+        "https://paulgraham.com/greatwork.html",
+        "https://ncase.me/trust/"
+      ],
+      "transportRetries": 0
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "task": "tricky-quotes",
+      "validFinal": true,
+      "success": true,
+      "expectation": "1/1 expected picks",
+      "firstTryJson": true,
+      "firstTryValid": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "finalErrors": [],
+      "ttftMs": 796,
+      "totalMs": 1575,
+      "usage": {
+        "promptTokenCount": 372,
+        "candidatesTokenCount": 275,
+        "thoughtsTokenCount": 129
+      },
+      "costUSD": 0.000699,
+      "picks": [
+        "https://github.com/adam-maj/tiny-gpu",
+        "https://ciechanow.ski/mechanical-watch/",
+        "https://jalammar.github.io/illustrated-transformer/"
+      ],
+      "transportRetries": 0
+    }
+  ]
+}

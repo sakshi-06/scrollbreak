@@ -89,6 +89,15 @@
     .title { font-size: 15px; font-weight: 650; margin: 4px 0 2px; line-height: 1.35; }
     .dom { font-size: 12px; color: #8e8c99; }
     .loading { font-size: 14px; color: #8e8c99; padding: 18px 0; text-align: center; }
+    [hidden] { display: none !important; }
+    .coach { background: #f5f2ff; border: 1px solid #e2dcff; border-radius: 14px; padding: 12px 14px; margin: 0 0 12px; }
+    .coach-label { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #6e56cf; }
+    .coach-text { font-size: 15px; line-height: 1.45; margin: 6px 0 0; min-height: 22px; }
+    .coach-text.typing::after { content: "▍"; color: #6e56cf; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0 } }
+    .why { font-size: 13px; color: #4f4d59; margin: 2px 0 4px; line-height: 1.4; }
+    .offline { font-size: 13px; margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #f1faf3; color: #1d5c32; }
+    .meta { font-size: 11px; color: #8e8c99; margin-top: 10px; text-align: center; }
     .actions { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
     button.btn {
       flex: 1; min-width: 140px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
@@ -110,6 +119,10 @@
     @media (prefers-color-scheme: dark) {
       .card { background: #1c1a24; color: #ecebf1; }
       .sub, .dom { color: #a09fa8; }
+      .coach { background: #2a2540; border-color: #3d3560; }
+      .coach-label { color: #9e8cfc; }
+      .why { color: #c9c7d1; }
+      .offline { background: #1b2e22; color: #9fdcb0; }
       .item { background: #24212e; border-color: #34303f; }
       .item:hover { background: #2c2740; border-color: #9e8cfc; }
       .src, .eyebrow { color: #9e8cfc; }
@@ -141,7 +154,13 @@
           <div class="eyebrow">ScrollBreak</div>
           <h1>You've scrolled for ${fmt(info.totalSec)} today.</h1>
           <p class="sub">${parts.length ? esc(parts.join(' and ')) + '. ' : ''}The feed will still be there. Here's something worth your attention instead:</p>
+          <div class="coach" hidden>
+            <div class="coach-label">✨ Gemini</div>
+            <p class="coach-text"></p>
+          </div>
           <div class="list"><div class="loading">Finding something good to read…</div></div>
+          <div class="offline" hidden></div>
+          <div class="meta" hidden></div>
           <div class="actions">
             <button class="btn primary" data-act="close">Close this tab</button>
           </div>
@@ -184,30 +203,82 @@
       chrome.runtime.sendMessage({ type: 'closeTab' }).catch(() => {});
     });
 
-    let suggestions = [];
-    try {
-      ({ suggestions } = await chrome.runtime.sendMessage({ type: 'getSuggestions' }));
-    } catch {}
     const list = root.querySelector('.list');
-    if (!suggestions || !suggestions.length) {
-      list.innerHTML = '<div class="loading">Couldn\'t load suggestions, but a walk outside is always a good one.</div>';
+    const coach = root.querySelector('.coach');
+    const coachText = root.querySelector('.coach-text');
+    const coachLabel = root.querySelector('.coach-label');
+    const offline = root.querySelector('.offline');
+    const meta = root.querySelector('.meta');
+
+    const renderList = (items) => {
+      if (!items || !items.length) {
+        list.innerHTML = '<div class="loading">Couldn\'t load suggestions, but a walk outside is always a good one.</div>';
+        return;
+      }
+      list.innerHTML = items
+        .map(
+          (s, i) => `
+          <button class="item" data-i="${i}">
+            ${s.source ? `<div class="src">${esc(s.source)}</div>` : ''}
+            <div class="title">${esc(s.title)}</div>
+            ${s.why ? `<div class="why">${esc(s.why)}</div>` : ''}
+            <div class="dom">${esc(domain(s.url))} →</div>
+          </button>`
+        )
+        .join('');
+      list.querySelectorAll('.item').forEach((el) =>
+        el.addEventListener('click', () => {
+          const s = items[Number(el.dataset.i)];
+          chrome.runtime.sendMessage({ type: 'openLink', url: s.url }).catch(() => {});
+        })
+      );
+    };
+
+    // Stream the AI coach's reply over a long-lived port.
+    let port;
+    try {
+      port = chrome.runtime.connect({ name: 'ai-coach' });
+    } catch {
+      renderList([]);
       return;
     }
-    list.innerHTML = suggestions
-      .map(
-        (s, i) => `
-        <button class="item" data-i="${i}">
-          <div class="src">${esc(s.source)}</div>
-          <div class="title">${esc(s.title)}</div>
-          <div class="dom">${esc(domain(s.url))} →</div>
-        </button>`
-      )
-      .join('');
-    list.querySelectorAll('.item').forEach((el) =>
-      el.addEventListener('click', () => {
-        const s = suggestions[Number(el.dataset.i)];
-        chrome.runtime.sendMessage({ type: 'openLink', url: s.url }).catch(() => {});
-      })
-    );
+    port.onMessage.addListener((m) => {
+      if (m.type === 'thinking') {
+        coach.hidden = false;
+        coachLabel.textContent = `✨ ${prettyModel(m.model)} is picking reads for you`;
+        coachText.classList.add('typing');
+      } else if (m.type === 'delta') {
+        coachText.textContent = m.message;
+      } else if (m.type === 'retry') {
+        coachLabel.textContent = '✨ Reply failed validation, retrying once…';
+        coachText.textContent = '';
+      } else if (m.type === 'done') {
+        coachText.classList.remove('typing');
+        coachText.textContent = m.message;
+        coachLabel.textContent = `✨ Picked by ${prettyModel(m.meta.model)}`;
+        offline.hidden = false;
+        offline.textContent = `Or step away: ${m.offline_idea}`;
+        meta.hidden = false;
+        meta.textContent =
+          `Validated JSON ✓ · ${m.meta.attempts === 1 ? 'first try' : 'after 1 retry'} · ` +
+          `${(m.meta.totalMs / 1000).toFixed(1)}s · $${m.meta.costUSD.toFixed(5)}`;
+        renderList(m.picks);
+        port.disconnect();
+      } else if (m.type === 'fallback') {
+        coach.hidden = true;
+        meta.hidden = false;
+        meta.textContent = `Showing regular picks: ${m.reason}`;
+        renderList(m.suggestions);
+        port.disconnect();
+      }
+    });
+    port.postMessage({ type: 'start', site });
+  }
+
+  function prettyModel(id) {
+    return String(id || 'Gemini')
+      .replace(/^gemini-/, 'Gemini ')
+      .replace(/-lite$/, ' Lite')
+      .replace(/-flash/, ' Flash');
   }
 })();
