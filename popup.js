@@ -9,28 +9,33 @@ function flash(text) {
 
 async function render(fillSettings) {
   const { settings, day, stats, totalSec, lockLeftSec, aiReady, models } = await send({ type: 'status' });
-  const limit = settings.thresholdMin * 60;
+  const leftSec = Math.max(0, (day.nextNudgeAt || 0) - totalSec); // until the next break
+  const span = (day.session && day.session.minutes * 60) || settings.thresholdMin * 60;
   $('total').textContent = mins(totalSec);
   $('ig').textContent = `${mins(day.seconds.instagram || 0)} min`;
   $('tw').textContent = `${mins(day.seconds.twitter || 0)} min`;
-  const pct = Math.min(100, (totalSec / limit) * 100);
-  $('bar').style.width = pct + '%';
-  $('bar').classList.toggle('over', totalSec >= limit);
+  const pct = Math.min(100, ((span - leftSec) / span) * 100);
+  $('bar').style.width = Math.max(0, pct) + '%';
+  $('bar').classList.toggle('over', leftSec === 0);
   $('hint').textContent = lockLeftSec
     ? `On a break: feed unlocks in ${Math.floor(lockLeftSec / 60)}:${String(lockLeftSec % 60).padStart(2, '0')}`
-    : totalSec >= limit
-      ? `Past your ${settings.thresholdMin} min limit for today`
-      : `${Math.ceil((limit - totalSec) / 60)} min left before a nudge`;
+    : leftSec === 0
+      ? 'Your next break starts as soon as you scroll'
+      : `${Math.ceil(leftSec / 60)} min of scrolling left before your next break`;
+  const sessionLeft = day.session ? Math.max(0, day.session.endsAtSec - totalSec) : 0;
+  $('alert').hidden = !sessionLeft;
+  $('alert').textContent = sessionLeft
+    ? `🎯 Agent window: ${Math.ceil(sessionLeft / 60)} min left for "${day.session.intent || 'this visit'}"`
+    : '';
   $('nudges').textContent = stats.nudges;
   $('reads').textContent = stats.reads;
   $('closes').textContent = stats.closes;
   if (fillSettings) {
     $('enabled').checked = settings.enabled;
     $('threshold').value = settings.thresholdMin;
-    $('snooze').value = settings.snoozeMin;
     $('break').value = settings.breakMin;
-    $('links').value = settings.myLinks;
     $('aiEnabled').checked = settings.aiEnabled;
+    $('intentCheck').checked = settings.intentCheck !== false;
     $('interests').value = settings.interests || '';
     $('aiModel').innerHTML = models
       .map((m) => `<option value="${m}"${m === settings.aiModel ? ' selected' : ''}>${m}</option>`)
@@ -48,10 +53,9 @@ async function save() {
     settings: {
       enabled: $('enabled').checked,
       thresholdMin: $('threshold').value,
-      snoozeMin: $('snooze').value,
       breakMin: $('break').value,
-      myLinks: $('links').value,
       aiEnabled: $('aiEnabled').checked,
+      intentCheck: $('intentCheck').checked,
       aiModel: $('aiModel').value,
       interests: $('interests').value
     }
@@ -59,10 +63,18 @@ async function save() {
   await render(true);
 }
 
-$('save').addEventListener('click', async () => { await save(); flash('Saved'); });
+$('save').addEventListener('click', async () => {
+  const tooShort = Number($('break').value) < 15;
+  await save();
+  flash(tooShort ? 'Saved. Break length is at least 15 min' : 'Saved');
+});
 $('aiEnabled').addEventListener('change', async () => {
   await save();
   flash($('aiEnabled').checked ? 'AI picks on' : 'AI picks off');
+});
+$('intentCheck').addEventListener('change', async () => {
+  await save();
+  flash($('intentCheck').checked ? 'Intention check on' : 'Intention check off');
 });
 $('aiModel').addEventListener('change', async () => { await save(); flash(`Using ${$('aiModel').value}`); });
 $('interests').addEventListener('change', async () => { await save(); flash('Interests saved'); });

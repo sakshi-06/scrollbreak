@@ -1,9 +1,9 @@
-// ai.js: Gemini client shared by the extension (background.js) and the benchmark (bench/run.js).
+// ai.js: Gemini client used by the extension (background.js). python/ai.py is the Python port used by the benchmark.
 // - Streams replies (Server-Sent Events) so text appears while it arrives
 // - Asks for JSON that follows SUGGESTION_SCHEMA
 // - Validates every reply; on failure retries ONCE, telling the model what was wrong
 
-export const DEFAULT_MODEL = 'gemini-3.1-flash-lite'; // fastest, cheapest and 100% first-try valid in our benchmark (RESULTS.md)
+export const DEFAULT_MODEL = 'gemini-3.1-flash-lite'; // 100% first-try valid in our benchmark (RESULTS.md), cheap and quick
 
 // USD per 1M tokens (Gemini API standard paid tier; thinking tokens bill as output).
 // gemini-3.6-flash / 3.8-flash prices are introductory through 2026-12-31 and double on 2027-01-01.

@@ -60,3 +60,4 @@ select, input[type=text] {
 input[type=text] { width: 100%; }
 .keystatus { font-size: 11px; color: var(--muted); }
 .keystatus.bad { color: var(--danger); }
+

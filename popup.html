@@ -22,6 +22,7 @@
     <div class="big"><span id="total">0</span><small> min scrolled today</small></div>
     <div class="bar"><div id="bar"></div></div>
     <div class="hint" id="hint"></div>
+    <div class="hint" id="alert" hidden></div>
     <div class="rows">
       <div class="row"><span>Instagram</span><b id="ig">0 min</b></div>
       <div class="row"><span>X / Twitter</span><b id="tw">0 min</b></div>
@@ -46,6 +47,13 @@
       <label for="aiModel">Model</label>
       <select id="aiModel"></select>
     </div>
+    <div class="field">
+      <label for="intentCheck">🤖 Ask "What are you here for?" <small>when I open Instagram/X</small></label>
+      <label class="switch small" title="Intention check by the agent">
+        <input type="checkbox" id="intentCheck">
+        <span></span>
+      </label>
+    </div>
     <div class="field col">
       <label for="interests">My interests <small>(Gemini uses these to choose)</small></label>
       <input type="text" id="interests" maxlength="300" placeholder="e.g. machine learning, design, startups">
@@ -55,20 +63,12 @@
 
   <section class="settings">
     <div class="field">
-      <label for="threshold">Nudge me after</label>
-      <div class="inline"><input type="number" id="threshold" min="1" max="240"> <span>min / day</span></div>
+      <label for="threshold">Nudge me after every</label>
+      <div class="inline"><input type="number" id="threshold" min="1" max="240"> <span>min of scrolling</span></div>
     </div>
     <div class="field">
-      <label for="snooze">Nudge again every</label>
-      <div class="inline"><input type="number" id="snooze" min="1" max="120"> <span>min</span></div>
-    </div>
-    <div class="field">
-      <label for="break">Break length</label>
-      <div class="inline"><input type="number" id="break" min="1" max="60"> <span>min</span></div>
-    </div>
-    <div class="field col">
-      <label for="links">My reading list <small>(one per line, optionally <code>Title | URL</code>)</small></label>
-      <textarea id="links" rows="4" placeholder="Attention Is All You Need | https://arxiv.org/abs/1706.03762"></textarea>
+      <label for="break">Break length <small>(min 15)</small></label>
+      <div class="inline"><input type="number" id="break" min="15" max="60"> <span>min</span></div>
     </div>
     <button id="save" class="primary">Save</button>
     <div class="buttons">

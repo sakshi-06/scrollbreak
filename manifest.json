@@ -1,15 +1,16 @@
 {
   "manifest_version": 3,
   "name": "ScrollBreak",
-  "version": "2.0.0",
-  "description": "Been doomscrolling Instagram or X? ScrollBreak locks the feed for a short break and Gemini Flash picks something worth reading instead.",
+  "version": "3.0.0",
+  "description": "Been doomscrolling Instagram or X? ScrollBreak locks the feed, Gemini picks something worth reading, and an AI agent checks your intention and plans your breaks.",
   "permissions": [
     "storage"
   ],
   "host_permissions": [
     "https://hacker-news.firebaseio.com/*",
     "https://generativelanguage.googleapis.com/*",
-    "https://en.wikipedia.org/*"
+    "https://www.bing.com/*",
+    "http://127.0.0.1:8765/*"
   ],
   "background": {
     "service_worker": "background.js",

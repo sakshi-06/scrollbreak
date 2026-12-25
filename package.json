@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Chrome extension that breaks the doomscroll with AI-picked reads (Gemini Flash).",
   "scripts": {
-    "bench": "node --env-file=.env bench/run.js",
-    "test": "node --test test/"
+    "bench": "python3 python/bench.py",
+    "test": "node --test test/ && python3 -m unittest discover python"
   }
 }

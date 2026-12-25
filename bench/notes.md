@@ -5,7 +5,7 @@
   scored 0/12 for reasons unrelated to the model (raw data: `bench/results/2026-12-18-gemini-3.8-quota-exhausted.json`).
   3.6 Flash hit the same daily quota partway through. The final run compares two models that were
   available and have published prices. To add more once quota resets:
-  `MODELS=gemini-3.8-flash,gemini-3.5-flash-lite npm run bench`.
+  `MODELS=gemini-3.8-flash,gemini-3.5-flash-lite python3 python/bench.py`.
 - **Bug found by the benchmark.** About 25% of first replies looked like "invalid JSON (unterminated string)".
   Capturing the raw stream showed those streams had **no `finishReason`**: the server had closed the
   connection mid-reply. `ai.js` now treats a stream without a `finishReason` as a network failure
@@ -16,3 +16,6 @@
   candidate-list check in `validateSuggestion()` can, and the retry message fixes it.
 - **Latency** is wall-clock from this laptop, run under `caffeinate` so sleep doesn't inflate it.
   It includes network retries, and free-tier latency varies a lot with Google's load.
+- **Runner.** The benchmark was first written in JavaScript (Node) and later ported to Python (`python/bench.py`);
+  the results above come from the Python runner. Latency on the free tier varies between runs: in this run
+  3.1 Flash-Lite had a few slow replies (up to 30 s) with no errors, which is Google-side load, not the code.

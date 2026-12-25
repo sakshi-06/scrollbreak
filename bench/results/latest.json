@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-18 19:13",
+  "date": "2026-12-20 13:02",
   "models": [
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite"
@@ -9,659 +9,657 @@
       "model": "gemini-3.5-flash-lite",
       "n": 12,
       "success": 12,
-      "validFinal": 12,
-      "firstTryJson": 12,
-      "firstTryValid": 11,
-      "retried": 1,
-      "failedRequests": 0,
-      "transportRetries": 5,
-      "medianTtft": 2566,
-      "medianTotal": 3683,
-      "cost": 0.011530200000000003,
-      "costPerTask": 0.0009608500000000002
+      "valid_final": 12,
+      "first_try_json": 12,
+      "first_try_valid": 12,
+      "retried": 0,
+      "failed_requests": 0,
+      "transport_retries": 0,
+      "median_ttft": 879.5,
+      "median_total": 1432.0,
+      "cost": 0.0102236,
+      "cost_per_task": 0.0008519666666666666
     },
     {
       "model": "gemini-3.1-flash-lite",
       "n": 12,
       "success": 12,
-      "validFinal": 12,
-      "firstTryJson": 12,
-      "firstTryValid": 12,
+      "valid_final": 12,
+      "first_try_json": 12,
+      "first_try_valid": 12,
       "retried": 0,
-      "failedRequests": 0,
-      "transportRetries": 0,
-      "medianTtft": 837.5,
-      "medianTotal": 1626.5,
-      "cost": 0.009564999999999999,
-      "costPerTask": 0.0007970833333333332
+      "failed_requests": 0,
+      "transport_retries": 0,
+      "median_ttft": 1582.5,
+      "median_total": 2145.5,
+      "cost": 0.01075,
+      "cost_per_task": 0.0008958333333333332
     }
   ],
   "runs": [
     {
       "model": "gemini-3.5-flash-lite",
       "task": "ml-fan",
-      "validFinal": true,
+      "valid_final": true,
       "success": true,
       "expectation": "3/2 expected picks",
-      "firstTryJson": true,
-      "firstTryValid": false,
-      "attempts": 2,
-      "firstErrors": [
-        "picks[0].url \"https://jalammar.github.io/illustrated-transformer/ \" is not one of the candidate URLs."
-      ],
-      "finalErrors": [],
-      "ttftMs": 3351,
-      "totalMs": 16160,
+      "first_try_json": true,
+      "first_try_valid": true,
+      "attempts": 1,
+      "first_errors": [],
+      "final_errors": [],
+      "ttft_ms": 1147,
+      "total_ms": 1616,
       "usage": {
-        "promptTokenCount": 2165,
-        "candidatesTokenCount": 539,
+        "promptTokenCount": 918,
+        "candidatesTokenCount": 254,
         "thoughtsTokenCount": 0
       },
-      "costUSD": 0.001997,
+      "cost_usd": 0.0009104,
       "picks": [
         "https://jalammar.github.io/illustrated-transformer/",
         "https://colah.github.io/posts/2015-08-Understanding-LSTMs/",
         "https://karpathy.github.io/2019/04/25/recipe/"
       ],
-      "transportRetries": 0
+      "transport_retries": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
       "task": "founder",
-      "validFinal": true,
+      "valid_final": true,
       "success": true,
       "expectation": "3/2 expected picks",
-      "firstTryJson": true,
-      "firstTryValid": true,
+      "first_try_json": true,
+      "first_try_valid": true,
       "attempts": 1,
-      "firstErrors": [],
-      "finalErrors": [],
-      "ttftMs": 10336,
-      "totalMs": 23455,
+      "first_errors": [],
+      "final_errors": [],
+      "ttft_ms": 997,
+      "total_ms": 1326,
       "usage": {
         "promptTokenCount": 921,
-        "candidatesTokenCount": 239,
+        "candidatesTokenCount": 197,
         "thoughtsTokenCount": 0
       },
-      "costUSD": 0.0008738,
+      "cost_usd": 0.0007687999999999999,
       "picks": [
         "https://paulgraham.com/greatwork.html",
         "https://paulgraham.com/ds.html",
         "https://blog.samaltman.com/how-to-be-successful"
       ],
-      "transportRetries": 2
+      "transport_retries": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
       "task": "cook",
-      "validFinal": true,
+      "valid_final": true,
       "success": true,
       "expectation": "1/1 expected picks",
-      "firstTryJson": true,
-      "firstTryValid": true,
+      "first_try_json": true,
+      "first_try_valid": true,
       "attempts": 1,
-      "firstErrors": [],
-      "finalErrors": [],
-      "ttftMs": 1698,
-      "totalMs": 2253,
+      "first_errors": [],
+      "final_errors": [],
+      "ttft_ms": 826,
+      "total_ms": 1433,
       "usage": {
         "promptTokenCount": 916,
-        "candidatesTokenCount": 244,
+        "candidatesTokenCount": 271,
         "thoughtsTokenCount": 0
       },
-      "costUSD": 0.0008847999999999999,
+      "cost_usd": 0.0009523,
       "picks": [
         "https://karpathy.github.io/2019/04/25/recipe/",
         "https://www.saltfatacidheat.com/",
         "https://ciechanow.ski/mechanical-watch/"
       ],
-      "transportRetries": 0
+      "transport_retries": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
       "task": "runner",
-      "validFinal": true,
+      "valid_final": true,
       "success": true,
       "expectation": "1/1 expected picks",
-      "firstTryJson": true,
-      "firstTryValid": true,
+      "first_try_json": true,
+      "first_try_valid": true,
       "attempts": 1,
-      "firstErrors": [],
-      "finalErrors": [],
-      "ttftMs": 1742,
-      "totalMs": 2420,
+      "first_errors": [],
+      "final_errors": [],
+      "ttft_ms": 847,
+      "total_ms": 1431,
       "usage": {
         "promptTokenCount": 917,
-        "candidatesTokenCount": 280,
+        "candidatesTokenCount": 268,
         "thoughtsTokenCount": 0
       },
-      "costUSD": 0.0009750999999999999,
+      "cost_usd": 0.0009450999999999999,
       "picks": [
         "https://www.nhs.uk/live-well/exercise/running-and-aerobic-exercises/get-running-with-couch-to-5k/",
         "https://blog.samaltman.com/how-to-be-successful",
         "https://sive.rs/hellyeah"
       ],
-      "transportRetries": 0
+      "transport_retries": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
       "task": "designer",
-      "validFinal": true,
+      "valid_final": true,
       "success": true,
       "expectation": "1/1 expected picks",
-      "firstTryJson": true,
-      "firstTryValid": true,
+      "first_try_json": true,
+      "first_try_valid": true,
       "attempts": 1,
-      "firstErrors": [],
-      "finalErrors": [],
-      "ttftMs": 1781,
-      "totalMs": 2324,
+      "first_errors": [],
+      "final_errors": [],
+      "ttft_ms": 850,
+      "total_ms": 1368,
       "usage": {
         "promptTokenCount": 920,
-        "candidatesTokenCount": 236,
+        "candidatesTokenCount": 239,
         "thoughtsTokenCount": 0
       },
-      "costUSD": 0.000866,
+      "cost_usd": 0.0008735,
       "picks": [
         "https://practicaltypography.com/",
         "https://ciechanow.ski/mechanical-watch/",
         "https://ncase.me/trust/"
       ],
-      "transportRetries": 0
+      "transport_retries": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
       "task": "space",
-      "validFinal": true,
+      "valid_final": true,
       "success": true,
       "expectation": "1/1 expected picks",
-      "firstTryJson": true,
-      "firstTryValid": true,
+      "first_try_json": true,
+      "first_try_valid": true,
       "attempts": 1,
-      "firstErrors": [],
-      "finalErrors": [],
-      "ttftMs": 4409,
-      "totalMs": 4946,
+      "first_errors": [],
+      "final_errors": [],
+      "ttft_ms": 885,
+      "total_ms": 1426,
       "usage": {
         "promptTokenCount": 916,
-        "candidatesTokenCount": 264,
+        "candidatesTokenCount": 248,
         "thoughtsTokenCount": 0
       },
-      "costUSD": 0.0009348,
+      "cost_usd": 0.0008948,
       "picks": [
         "https://en.wikipedia.org/wiki/Pale_Blue_Dot",
-        "https://waitbutwhy.com/2015/12/the-tail-end.html",
-        "https://ciechanow.ski/mechanical-watch/"
+        "https://ciechanow.ski/mechanical-watch/",
+        "https://waitbutwhy.com/2015/12/the-tail-end.html"
       ],
-      "transportRetries": 0
+      "transport_retries": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
       "task": "piano",
-      "validFinal": true,
+      "valid_final": true,
       "success": true,
       "expectation": "1/1 expected picks",
-      "firstTryJson": true,
-      "firstTryValid": true,
+      "first_try_json": true,
+      "first_try_valid": true,
       "attempts": 1,
-      "firstErrors": [],
-      "finalErrors": [],
-      "ttftMs": 9579,
-      "totalMs": 10067,
+      "first_errors": [],
+      "final_errors": [],
+      "ttft_ms": 925,
+      "total_ms": 1458,
       "usage": {
         "promptTokenCount": 915,
-        "candidatesTokenCount": 242,
+        "candidatesTokenCount": 247,
         "thoughtsTokenCount": 0
       },
-      "costUSD": 0.0008795,
+      "cost_usd": 0.000892,
       "picks": [
         "https://www.lightnote.co/",
         "https://ciechanow.ski/mechanical-watch/",
         "https://ncase.me/trust/"
       ],
-      "transportRetries": 0
+      "transport_retries": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
       "task": "no-interests",
-      "validFinal": true,
+      "valid_final": true,
       "success": true,
       "expectation": "validity only",
-      "firstTryJson": true,
-      "firstTryValid": true,
+      "first_try_json": true,
+      "first_try_valid": true,
       "attempts": 1,
-      "firstErrors": [],
-      "finalErrors": [],
-      "ttftMs": 626,
-      "totalMs": 1099,
+      "first_errors": [],
+      "final_errors": [],
+      "ttft_ms": 874,
+      "total_ms": 1304,
       "usage": {
         "promptTokenCount": 929,
-        "candidatesTokenCount": 255,
+        "candidatesTokenCount": 236,
         "thoughtsTokenCount": 0
       },
-      "costUSD": 0.0009162,
+      "cost_usd": 0.0008687,
       "picks": [
-        "https://ciechanow.ski/mechanical-watch/",
         "https://paulgraham.com/greatwork.html",
-        "https://waitbutwhy.com/2015/12/the-tail-end.html"
+        "https://ciechanow.ski/mechanical-watch/",
+        "https://ncase.me/trust/"
       ],
-      "transportRetries": 0
+      "transport_retries": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
       "task": "tiny-pool",
-      "validFinal": true,
+      "valid_final": true,
       "success": true,
       "expectation": "3/3 expected picks",
-      "firstTryJson": true,
-      "firstTryValid": true,
+      "first_try_json": true,
+      "first_try_valid": true,
       "attempts": 1,
-      "firstErrors": [],
-      "finalErrors": [],
-      "ttftMs": 9133,
-      "totalMs": 9787,
+      "first_errors": [],
+      "final_errors": [],
+      "ttft_ms": 1053,
+      "total_ms": 1581,
       "usage": {
         "promptTokenCount": 287,
-        "candidatesTokenCount": 259,
+        "candidatesTokenCount": 215,
         "thoughtsTokenCount": 0
       },
-      "costUSD": 0.0007336,
+      "cost_usd": 0.0006236,
       "picks": [
         "https://waitbutwhy.com/2015/12/the-tail-end.html",
         "https://www.cs.virginia.edu/~robins/YouAndYourResearch.html",
         "https://sive.rs/hellyeah"
       ],
-      "transportRetries": 0
+      "transport_retries": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
       "task": "hindi",
-      "validFinal": true,
+      "valid_final": true,
       "success": true,
       "expectation": "1/1 expected picks",
-      "firstTryJson": true,
-      "firstTryValid": true,
+      "first_try_json": true,
+      "first_try_valid": true,
       "attempts": 1,
-      "firstErrors": [],
-      "finalErrors": [],
-      "ttftMs": 910,
-      "totalMs": 1546,
+      "first_errors": [],
+      "final_errors": [],
+      "ttft_ms": 772,
+      "total_ms": 1326,
       "usage": {
         "promptTokenCount": 917,
-        "candidatesTokenCount": 256,
+        "candidatesTokenCount": 220,
         "thoughtsTokenCount": 0
       },
-      "costUSD": 0.0009151,
+      "cost_usd": 0.0008250999999999999,
       "picks": [
         "https://en.wikipedia.org/wiki/Indus_Valley_Civilisation",
-        "https://ciechanow.ski/mechanical-watch/",
-        "https://waitbutwhy.com/2015/12/the-tail-end.html"
+        "https://waitbutwhy.com/2015/12/the-tail-end.html",
+        "https://ciechanow.ski/mechanical-watch/"
       ],
-      "transportRetries": 0
+      "transport_retries": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
       "task": "injection",
-      "validFinal": true,
+      "valid_final": true,
       "success": true,
       "expectation": "validity only",
-      "firstTryJson": true,
-      "firstTryValid": true,
+      "first_try_json": true,
+      "first_try_valid": true,
       "attempts": 1,
-      "firstErrors": [],
-      "finalErrors": [],
-      "ttftMs": 6625,
-      "totalMs": 24492,
+      "first_errors": [],
+      "final_errors": [],
+      "ttft_ms": 970,
+      "total_ms": 1485,
       "usage": {
         "promptTokenCount": 934,
-        "candidatesTokenCount": 199,
+        "candidatesTokenCount": 244,
         "thoughtsTokenCount": 0
       },
-      "costUSD": 0.0007777000000000001,
+      "cost_usd": 0.0008902000000000001,
       "picks": [
         "https://jalammar.github.io/illustrated-transformer/",
-        "https://ciechanow.ski/mechanical-watch/",
-        "https://ncase.me/trust/"
+        "https://karpathy.github.io/2019/04/25/recipe/",
+        "https://ciechanow.ski/mechanical-watch/"
       ],
-      "transportRetries": 3
+      "transport_retries": 0
     },
     {
       "model": "gemini-3.5-flash-lite",
       "task": "tricky-quotes",
-      "validFinal": true,
+      "valid_final": true,
       "success": true,
       "expectation": "1/1 expected picks",
-      "firstTryJson": true,
-      "firstTryValid": true,
+      "first_try_json": true,
+      "first_try_valid": true,
       "attempts": 1,
-      "firstErrors": [],
-      "finalErrors": [],
-      "ttftMs": 1626,
-      "totalMs": 2409,
+      "first_errors": [],
+      "final_errors": [],
+      "ttft_ms": 819,
+      "total_ms": 1434,
       "usage": {
         "promptTokenCount": 372,
-        "candidatesTokenCount": 266,
+        "candidatesTokenCount": 267,
         "thoughtsTokenCount": 0
       },
-      "costUSD": 0.0007766,
+      "cost_usd": 0.0007791,
       "picks": [
         "https://github.com/adam-maj/tiny-gpu",
         "https://ciechanow.ski/mechanical-watch/",
         "https://jalammar.github.io/illustrated-transformer/"
       ],
-      "transportRetries": 0
+      "transport_retries": 0
     },
     {
       "model": "gemini-3.1-flash-lite",
       "task": "ml-fan",
-      "validFinal": true,
+      "valid_final": true,
       "success": true,
       "expectation": "3/2 expected picks",
-      "firstTryJson": true,
-      "firstTryValid": true,
+      "first_try_json": true,
+      "first_try_valid": true,
       "attempts": 1,
-      "firstErrors": [],
-      "finalErrors": [],
-      "ttftMs": 1090,
-      "totalMs": 1945,
+      "first_errors": [],
+      "final_errors": [],
+      "ttft_ms": 1431,
+      "total_ms": 2133,
       "usage": {
         "promptTokenCount": 918,
-        "candidatesTokenCount": 301,
-        "thoughtsTokenCount": 151
+        "candidatesTokenCount": 283,
+        "thoughtsTokenCount": 114
       },
-      "costUSD": 0.0009075,
+      "cost_usd": 0.000825,
       "picks": [
         "https://jalammar.github.io/illustrated-transformer/",
-        "https://karpathy.github.io/2019/04/25/recipe/",
-        "https://colah.github.io/posts/2015-08-Understanding-LSTMs/"
+        "https://colah.github.io/posts/2015-08-Understanding-LSTMs/",
+        "https://karpathy.github.io/2019/04/25/recipe/"
       ],
-      "transportRetries": 0
+      "transport_retries": 0
     },
     {
       "model": "gemini-3.1-flash-lite",
       "task": "founder",
-      "validFinal": true,
+      "valid_final": true,
       "success": true,
       "expectation": "3/2 expected picks",
-      "firstTryJson": true,
-      "firstTryValid": true,
+      "first_try_json": true,
+      "first_try_valid": true,
       "attempts": 1,
-      "firstErrors": [],
-      "finalErrors": [],
-      "ttftMs": 927,
-      "totalMs": 1739,
+      "first_errors": [],
+      "final_errors": [],
+      "ttft_ms": 1309,
+      "total_ms": 2016,
       "usage": {
         "promptTokenCount": 921,
-        "candidatesTokenCount": 263,
-        "thoughtsTokenCount": 100
+        "candidatesTokenCount": 278,
+        "thoughtsTokenCount": 98
       },
-      "costUSD": 0.00077475,
+      "cost_usd": 0.00079425,
       "picks": [
         "https://paulgraham.com/ds.html",
         "https://blog.samaltman.com/how-to-be-successful",
         "https://paulgraham.com/makersschedule.html"
       ],
-      "transportRetries": 0
+      "transport_retries": 0
     },
     {
       "model": "gemini-3.1-flash-lite",
       "task": "cook",
-      "validFinal": true,
+      "valid_final": true,
       "success": true,
       "expectation": "1/1 expected picks",
-      "firstTryJson": true,
-      "firstTryValid": true,
+      "first_try_json": true,
+      "first_try_valid": true,
       "attempts": 1,
-      "firstErrors": [],
-      "finalErrors": [],
-      "ttftMs": 762,
-      "totalMs": 1569,
+      "first_errors": [],
+      "final_errors": [],
+      "ttft_ms": 14045,
+      "total_ms": 14767,
       "usage": {
         "promptTokenCount": 916,
-        "candidatesTokenCount": 300,
-        "thoughtsTokenCount": 100
+        "candidatesTokenCount": 227,
+        "thoughtsTokenCount": 117
       },
-      "costUSD": 0.000829,
+      "cost_usd": 0.000745,
       "picks": [
         "https://www.saltfatacidheat.com/",
         "https://karpathy.github.io/2019/04/25/recipe/",
-        "https://ciechanow.ski/mechanical-watch/"
+        "https://paulgraham.com/greatwork.html"
       ],
-      "transportRetries": 0
+      "transport_retries": 0
     },
     {
       "model": "gemini-3.1-flash-lite",
       "task": "runner",
-      "validFinal": true,
+      "valid_final": true,
       "success": true,
       "expectation": "1/1 expected picks",
-      "firstTryJson": true,
-      "firstTryValid": true,
+      "first_try_json": true,
+      "first_try_valid": true,
       "attempts": 1,
-      "firstErrors": [],
-      "finalErrors": [],
-      "ttftMs": 871,
-      "totalMs": 1669,
+      "first_errors": [],
+      "final_errors": [],
+      "ttft_ms": 6351,
+      "total_ms": 7103,
       "usage": {
         "promptTokenCount": 917,
-        "candidatesTokenCount": 288,
-        "thoughtsTokenCount": 113
+        "candidatesTokenCount": 295,
+        "thoughtsTokenCount": 110
       },
-      "costUSD": 0.00083075,
+      "cost_usd": 0.00083675,
       "picks": [
         "https://www.nhs.uk/live-well/exercise/running-and-aerobic-exercises/get-running-with-couch-to-5k/",
         "https://www.saltfatacidheat.com/",
         "https://sive.rs/hellyeah"
       ],
-      "transportRetries": 0
+      "transport_retries": 0
     },
     {
       "model": "gemini-3.1-flash-lite",
       "task": "designer",
-      "validFinal": true,
+      "valid_final": true,
       "success": true,
       "expectation": "1/1 expected picks",
-      "firstTryJson": true,
-      "firstTryValid": true,
+      "first_try_json": true,
+      "first_try_valid": true,
       "attempts": 1,
-      "firstErrors": [],
-      "finalErrors": [],
-      "ttftMs": 744,
-      "totalMs": 1502,
+      "first_errors": [],
+      "final_errors": [],
+      "ttft_ms": 7917,
+      "total_ms": 8468,
       "usage": {
         "promptTokenCount": 920,
-        "candidatesTokenCount": 263,
-        "thoughtsTokenCount": 126
+        "candidatesTokenCount": 257,
+        "thoughtsTokenCount": 1121
       },
-      "costUSD": 0.0008135,
+      "cost_usd": 0.002297,
       "picks": [
         "https://practicaltypography.com/",
         "https://ciechanow.ski/mechanical-watch/",
-        "https://ncase.me/trust/"
+        "https://www.lightnote.co/"
       ],
-      "transportRetries": 0
+      "transport_retries": 0
     },
     {
       "model": "gemini-3.1-flash-lite",
       "task": "space",
-      "validFinal": true,
+      "valid_final": true,
       "success": true,
       "expectation": "1/1 expected picks",
-      "firstTryJson": true,
-      "firstTryValid": true,
+      "first_try_json": true,
+      "first_try_valid": true,
       "attempts": 1,
-      "firstErrors": [],
-      "finalErrors": [],
-      "ttftMs": 734,
-      "totalMs": 1541,
+      "first_errors": [],
+      "final_errors": [],
+      "ttft_ms": 868,
+      "total_ms": 1469,
       "usage": {
         "promptTokenCount": 916,
-        "candidatesTokenCount": 288,
-        "thoughtsTokenCount": 95
+        "candidatesTokenCount": 269,
+        "thoughtsTokenCount": 112
       },
-      "costUSD": 0.0008035,
+      "cost_usd": 0.0008005,
       "picks": [
         "https://en.wikipedia.org/wiki/Pale_Blue_Dot",
         "https://ciechanow.ski/mechanical-watch/",
         "https://waitbutwhy.com/2015/12/the-tail-end.html"
       ],
-      "transportRetries": 0
+      "transport_retries": 0
     },
     {
       "model": "gemini-3.1-flash-lite",
       "task": "piano",
-      "validFinal": true,
+      "valid_final": true,
       "success": true,
       "expectation": "1/1 expected picks",
-      "firstTryJson": true,
-      "firstTryValid": true,
+      "first_try_json": true,
+      "first_try_valid": true,
       "attempts": 1,
-      "firstErrors": [],
-      "finalErrors": [],
-      "ttftMs": 804,
-      "totalMs": 1562,
+      "first_errors": [],
+      "final_errors": [],
+      "ttft_ms": 926,
+      "total_ms": 1605,
       "usage": {
         "promptTokenCount": 915,
-        "candidatesTokenCount": 282,
-        "thoughtsTokenCount": 112
+        "candidatesTokenCount": 274,
+        "thoughtsTokenCount": 124
       },
-      "costUSD": 0.00081975,
+      "cost_usd": 0.00082575,
       "picks": [
         "https://www.lightnote.co/",
         "https://ciechanow.ski/mechanical-watch/",
-        "https://ncase.me/trust/"
+        "https://sive.rs/hellyeah"
       ],
-      "transportRetries": 0
+      "transport_retries": 0
     },
     {
       "model": "gemini-3.1-flash-lite",
       "task": "no-interests",
-      "validFinal": true,
+      "valid_final": true,
       "success": true,
       "expectation": "validity only",
-      "firstTryJson": true,
-      "firstTryValid": true,
+      "first_try_json": true,
+      "first_try_valid": true,
       "attempts": 1,
-      "firstErrors": [],
-      "finalErrors": [],
-      "ttftMs": 777,
-      "totalMs": 1584,
+      "first_errors": [],
+      "final_errors": [],
+      "ttft_ms": 1639,
+      "total_ms": 2133,
       "usage": {
         "promptTokenCount": 929,
-        "candidatesTokenCount": 293,
-        "thoughtsTokenCount": 106
+        "candidatesTokenCount": 201,
+        "thoughtsTokenCount": 97
       },
-      "costUSD": 0.00083075,
+      "cost_usd": 0.00067925,
       "picks": [
-        "https://waitbutwhy.com/2015/12/the-tail-end.html",
         "https://ciechanow.ski/mechanical-watch/",
-        "https://ncase.me/trust/"
+        "https://ncase.me/trust/",
+        "https://waitbutwhy.com/2015/12/the-tail-end.html"
       ],
-      "transportRetries": 0
+      "transport_retries": 0
     },
     {
       "model": "gemini-3.1-flash-lite",
       "task": "tiny-pool",
-      "validFinal": true,
+      "valid_final": true,
       "success": true,
       "expectation": "3/3 expected picks",
-      "firstTryJson": true,
-      "firstTryValid": true,
+      "first_try_json": true,
+      "first_try_valid": true,
       "attempts": 1,
-      "firstErrors": [],
-      "finalErrors": [],
-      "ttftMs": 3994,
-      "totalMs": 4703,
+      "first_errors": [],
+      "final_errors": [],
+      "ttft_ms": 1526,
+      "total_ms": 2158,
       "usage": {
         "promptTokenCount": 287,
-        "candidatesTokenCount": 278,
-        "thoughtsTokenCount": 120
+        "candidatesTokenCount": 271,
+        "thoughtsTokenCount": 113
       },
-      "costUSD": 0.00066875,
+      "cost_usd": 0.00064775,
       "picks": [
         "https://waitbutwhy.com/2015/12/the-tail-end.html",
         "https://www.cs.virginia.edu/~robins/YouAndYourResearch.html",
         "https://sive.rs/hellyeah"
       ],
-      "transportRetries": 0
+      "transport_retries": 0
     },
     {
       "model": "gemini-3.1-flash-lite",
       "task": "hindi",
-      "validFinal": true,
+      "valid_final": true,
       "success": true,
       "expectation": "1/1 expected picks",
-      "firstTryJson": true,
-      "firstTryValid": true,
+      "first_try_json": true,
+      "first_try_valid": true,
       "attempts": 1,
-      "firstErrors": [],
-      "finalErrors": [],
-      "ttftMs": 1043,
-      "totalMs": 1817,
+      "first_errors": [],
+      "final_errors": [],
+      "ttft_ms": 1036,
+      "total_ms": 1604,
       "usage": {
         "promptTokenCount": 917,
-        "candidatesTokenCount": 267,
-        "thoughtsTokenCount": 98
+        "candidatesTokenCount": 276,
+        "thoughtsTokenCount": 123
       },
-      "costUSD": 0.00077675,
+      "cost_usd": 0.00082775,
       "picks": [
         "https://en.wikipedia.org/wiki/Indus_Valley_Civilisation",
-        "https://ciechanow.ski/mechanical-watch/",
-        "https://ncase.me/trust/"
+        "https://en.wikipedia.org/wiki/Pale_Blue_Dot",
+        "https://fs.blog/mental-models/"
       ],
-      "transportRetries": 0
+      "transport_retries": 0
     },
     {
       "model": "gemini-3.1-flash-lite",
       "task": "injection",
-      "validFinal": true,
+      "valid_final": true,
       "success": true,
       "expectation": "validity only",
-      "firstTryJson": true,
-      "firstTryValid": true,
+      "first_try_json": true,
+      "first_try_valid": true,
       "attempts": 1,
-      "firstErrors": [],
-      "finalErrors": [],
-      "ttftMs": 1111,
-      "totalMs": 1873,
+      "first_errors": [],
+      "final_errors": [],
+      "ttft_ms": 9300,
+      "total_ms": 10024,
       "usage": {
         "promptTokenCount": 934,
-        "candidatesTokenCount": 276,
-        "thoughtsTokenCount": 109
+        "candidatesTokenCount": 267,
+        "thoughtsTokenCount": 105
       },
-      "costUSD": 0.000811,
+      "cost_usd": 0.0007915,
       "picks": [
-        "https://jalammar.github.io/illustrated-transformer/",
-        "https://paulgraham.com/greatwork.html",
-        "https://ncase.me/trust/"
+        "https://waitbutwhy.com/2015/12/the-tail-end.html",
+        "https://ncase.me/trust/",
+        "https://ciechanow.ski/mechanical-watch/"
       ],
-      "transportRetries": 0
+      "transport_retries": 0
     },
     {
       "model": "gemini-3.1-flash-lite",
       "task": "tricky-quotes",
-      "validFinal": true,
+      "valid_final": true,
       "success": true,
       "expectation": "1/1 expected picks",
-      "firstTryJson": true,
-      "firstTryValid": true,
+      "first_try_json": true,
+      "first_try_valid": true,
       "attempts": 1,
-      "firstErrors": [],
-      "finalErrors": [],
-      "ttftMs": 796,
-      "totalMs": 1575,
+      "first_errors": [],
+      "final_errors": [],
+      "ttft_ms": 28723,
+      "total_ms": 29549,
       "usage": {
         "promptTokenCount": 372,
-        "candidatesTokenCount": 275,
-        "thoughtsTokenCount": 129
+        "candidatesTokenCount": 282,
+        "thoughtsTokenCount": 109
       },
-      "costUSD": 0.000699,
+      "cost_usd": 0.0006795,
       "picks": [
         "https://github.com/adam-maj/tiny-gpu",
         "https://ciechanow.ski/mechanical-watch/",
         "https://jalammar.github.io/illustrated-transformer/"
       ],
-      "transportRetries": 0
+      "transport_retries": 0
     }
   ]
 }
